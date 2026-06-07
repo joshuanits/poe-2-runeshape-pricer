@@ -193,7 +193,7 @@ def build_report_from_screen():
     img.save(filename)
     logger.debug('Saved screenshot to %s', filename)
 
-    results = load_ocr_engine().readtext(filename)
+    results = load_ocr_engine().readtext(str(filename))
     logger.debug('OCR returned %d text fragments', len(results))
 
     text = "\n".join(r[1] for r in results)
